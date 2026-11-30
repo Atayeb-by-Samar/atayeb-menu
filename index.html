@@ -31,108 +31,81 @@
       background: linear-gradient(135deg, #3A2010 0%, #5C361E 100%);
       color: #FFFDF9;
       text-align: center;
-      padding: 32px 16px 26px;
+      padding: 28px 16px 22px;
       border-bottom: 3px solid var(--accent);
       position: relative;
-      overflow: hidden;
     }
-    /* Decorative elements around header for catchy storefront look */
-    header::before, header::after {
-      content: "🥐 🧁 🍰 🥐";
-      position: absolute;
-      top: 10px;
-      font-size: 1.1rem;
-      opacity: 0.25;
-      letter-spacing: 12px;
-    }
-    header::before { left: 10px; }
-    header::after { right: 10px; }
-
-    .brand-en { font-family: 'Playfair Display', serif; font-size: 1.8rem; letter-spacing: 1px; color: #F5D5A3; font-weight: 700; }
-    .brand-ar { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
-    .subtitle { font-size: 0.88rem; color: #E2CEB1; margin-top: 6px; }
+    .brand-en { font-family: 'Playfair Display', serif; font-size: 1.7rem; letter-spacing: 1px; color: #F5D5A3; }
+    .brand-ar { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .subtitle { font-size: 0.85rem; color: #E2CEB1; margin-top: 6px; }
     .lang-btn {
       position: absolute; top: 14px; left: 14px;
       background: rgba(255,255,255,0.14); color: #FFF;
       border: 1px solid rgba(255,255,255,0.3);
       padding: 5px 12px; border-radius: 20px;
       font-family: inherit; font-size: 0.8rem; cursor: pointer;
-      z-index: 10;
     }
-    .controls { max-width: 900px; margin: 18px auto 8px; padding: 0 14px; }
+    .controls { max-width: 900px; margin: 16px auto 8px; padding: 0 14px; }
     .search-box {
-      width: 100%; padding: 12px 18px; border-radius: 14px;
+      width: 100%; padding: 11px 16px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--card);
       font-family: inherit; font-size: 0.95rem; margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(74, 44, 24, 0.03);
     }
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      white-space: nowrap; padding: 8px 16px; border-radius: 20px;
+      white-space: nowrap; padding: 7px 15px; border-radius: 20px;
       border: 1px solid var(--border); background: var(--card); color: var(--primary);
       font-family: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer;
-      transition: all 0.2s ease;
     }
-    .tab.active { background: var(--primary); color: #FFF; border-color: var(--primary); box-shadow: 0 4px 10px rgba(74,44,24,0.15); }
+    .tab.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
     .grid {
       max-width: 900px; margin: 10px auto; padding: 0 14px;
       display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(74, 44, 24, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(74, 44, 24, 0.05);
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(74, 44, 24, 0.08); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .title-ar { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
-    .title-en { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .title-ar { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .title-en { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
     .price-badge {
       background: var(--accent-soft); color: var(--primary);
-      font-weight: 800; font-size: 1.05rem; padding: 5px 12px; border-radius: 12px; white-space: nowrap;
+      font-weight: 800; font-size: 1rem; padding: 4px 11px; border-radius: 10px; white-space: nowrap;
     }
     .price-badge.contact {
-      background: #FFE8E8; color: #9C1C1C; font-size: 0.85rem; padding: 6px 10px;
+      background: #FFE8E8; color: #9C1C1C; font-size: 0.85rem;
     }
-    .meta { margin-top: 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; background: #FAF6F0; padding: 6px 10px; border-radius: 8px; }
+    .meta { margin-top: 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
     .tag {
       display: inline-block; margin-top: 8px; font-size: 0.75rem;
       background: #FFF3CD; color: #856404; padding: 3px 9px; border-radius: 8px; font-weight: 600;
     }
     .card-footer {
-      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+      margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .unit-note { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .unit-note { font-size: 0.78rem; color: var(--muted); }
     .qty-controls { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
-      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--primary);
-      background: var(--card); color: var(--primary); font-weight: 800; font-size: 1.1rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--primary);
+      background: var(--card); color: var(--primary); font-weight: 800; font-size: 1rem; cursor: pointer;
     }
     .qty-btn.add { background: var(--primary); color: #FFF; }
-    .qty-btn:active { transform: scale(0.95); }
-    .qty-val { font-weight: 800; min-width: 20px; text-align: center; font-size: 1rem; }
+    .qty-val { font-weight: 700; min-width: 18px; text-align: center; }
     .cart-bar {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 28px); max-width: 600px; background: var(--primary); color: #FFF;
-      padding: 14px 20px; border-radius: 16px; display: none;
-      justify-content: space-between; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 100;
-      animation: slideUp 0.3s ease;
-    }
-    @keyframes slideUp {
-      from { transform: translate(-50%, 20px); opacity: 0; }
-      to { transform: translate(-50%, 0); opacity: 1; }
+      padding: 12px 18px; border-radius: 16px; display: none;
+      justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 100;
     }
     .wa-btn {
       background: var(--whatsapp); color: #0B2E13; border: none;
-      padding: 10px 18px; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); transition: transform 0.2s;
+      padding: 9px 16px; border-radius: 10px; font-family: inherit; font-weight: 800; font-size: 0.9rem; cursor: pointer;
     }
-    .wa-btn:hover { transform: scale(1.03); }
-    .status { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 1.05rem; }
+    .status { text-align: center; padding: 40px 16px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -140,8 +113,8 @@
 <header>
   <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
   <div class="brand-en">Atayeb by Samar</div>
-  <div class="brand-ar">أطايب — حلويات ومخبوزات منزلية فاخرة</div>
-  <div class="subtitle" id="subText">✨ تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً</div>
+  <div class="brand-ar">أطايب — حلويات ومخبوزات منزلية</div>
+  <div class="subtitle" id="subText">تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً</div>
 </header>
 
 <div class="controls">
@@ -150,19 +123,22 @@
 </div>
 
 <div class="grid" id="menuGrid">
-  <div class="status" id="statusMsg">🧁 جاري تحميل القائمة والأسعار المحدّثة...</div>
+  <div class="status" id="statusMsg">جاري تحميل القائمة والأسعار المحدّثة من ملف Excel...</div>
 </div>
 
 <div class="cart-bar" id="cartBar">
   <div>
-    <div style="font-size:0.82rem; opacity:0.9;" id="cartCount">0 أصناف</div>
-    <div style="font-size:1.15rem; font-weight:800;" id="cartTotal">$0.00</div>
+    <div style="font-size:0.8rem; opacity:0.85;" id="cartCount">0 أصناف</div>
+    <div style="font-size:1.1rem; font-weight:800;" id="cartTotal">$0.00</div>
   </div>
-  <button class="wa-btn" onclick="sendWhatsApp()" id="waBtn">🛒 اطلب عبر واتساب</button>
+  <button class="wa-btn" onclick="sendWhatsApp()" id="waBtn">اطلب عبر واتساب</button>
 </div>
 
 <script>
+  // رابط Cloudflare Worker الذي أنشأته
   const WORKER_URL = "atayeb by samar master pricing.xlsx";
+
+  // رقم الواتساب الخاص بك
   const WHATSAPP_NUMBER = "96171221324";
 
   let items = [];
@@ -187,6 +163,11 @@
     return "cakes";
   }
 
+  function cleanMinOrder(txt) {
+    if (!txt) return "";
+    return String(txt).replace(/\(غير محدد.*?\)/g, "").replace(/غير محدد — افتراضي/g, "").trim();
+  }
+
   async function loadExcelMenu() {
     try {
       const response = await fetch(WORKER_URL);
@@ -206,19 +187,20 @@
         if (isNaN(id)) continue;
         const ar = String(r[1] || "").trim();
         const en = String(r[2] || "").trim();
-        const price = parseFloat(r[7]) || 0;
+        const minOrderText = cleanMinOrder(r[4] || "");
+        const minOrderPrice = parseFloat(r[7]) || 0;
         const note = String(r[8] || "").trim();
         const isUnconfirmed = note.includes("ما زال لم يتم تأكيد السعر");
 
         items.push({
-          id, ar, en, price, note, isUnconfirmed,
+          id, ar, en, minOrderText, minOrderPrice, note, isUnconfirmed,
           cat: detectCategory(en)
         });
       }
       renderTabs();
       render();
     } catch (err) {
-      document.getElementById("statusMsg").innerText = "⚠️ تعذر قراءة ملف القائمة. تأكد من وجود ملف الـ Excel في المستودع.";
+      document.getElementById("statusMsg").innerText = "تعذر قراءة ملف Excel من OneDrive. تأكد من رابط Worker وصلاحيات المشاركة.";
     }
   }
 
@@ -237,18 +219,18 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.getElementById("langBtn").innerText = lang === "ar" ? "English" : "عربي";
     document.getElementById("subText").innerText = lang === "ar"
-      ? "✨ تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً"
-      : "✨ Freshly baked to order • Live updated prices";
+      ? "تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً"
+      : "Freshly baked to order • Live updated prices";
     document.getElementById("searchInput").placeholder = lang === "ar"
       ? "ابحث عن صنف... (مثال: سينامون، كيك، كوكيز)"
       : "Search items... (e.g., Cinnamon, Cake, Cookies)";
-    document.getElementById("waBtn").innerText = lang === "ar" ? "🛒 اطلب عبر واتساب" : "🛒 Order via WhatsApp";
+    document.getElementById("waBtn").innerText = lang === "ar" ? "اطلب عبر واتساب" : "Order via WhatsApp";
     renderTabs(); render(); updateCartUI();
   }
 
   function updateQty(id, delta) {
     const item = items.find(x => x.id == id);
-    if (item && item.isUnconfirmed) return;
+    if (item && item.isUnconfirmed) return; // الأصناف غير المؤكدة لا تضاف للسلة بل يُطلب التواصل بشأنها
     cart[id] = (cart[id] || 0) + delta;
     if (cart[id] <= 0) delete cart[id];
     render(); updateCartUI();
@@ -259,11 +241,11 @@
     let count = 0, total = 0;
     for (const [id, qty] of Object.entries(cart)) {
       const item = items.find(x => x.id == id);
-      if (item) { count += qty; total += item.price * qty; }
+      if (item) { count += qty; total += item.minOrderPrice * qty; }
     }
     if (count === 0) { bar.style.display = "none"; return; }
     bar.style.display = "flex";
-    document.getElementById("cartCount").innerText = lang === "ar" ? `🛍️ ${count} أصناف مختارة` : `🛍️ ${count} item(s) selected`;
+    document.getElementById("cartCount").innerText = lang === "ar" ? `${count} طلبات مختارة` : `${count} item(s) selected`;
     document.getElementById("cartTotal").innerText = `$${total.toFixed(2)}`;
   }
 
@@ -277,7 +259,7 @@
     });
 
     if (!filtered.length) {
-      grid.innerHTML = `<div class="status">${lang === 'ar' ? '🔍 لا توجد أصناف مطابقة للبحث' : '🔍 No matching items'}</div>`;
+      grid.innerHTML = `<div class="status">${lang === 'ar' ? 'لا توجد أصناف مطابقة' : 'No matching items'}</div>`;
       return;
     }
 
@@ -294,17 +276,18 @@
               </div>
               ${it.isUnconfirmed 
                 ? `<a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lang === 'ar' ? `مرحباً أطايب، أود الاستفسار عن تفاصيل وسعر صنف: ${it.ar}` : `Hello Atayeb, I would like to inquire about: ${it.en}`)}" target="_blank" class="price-badge contact">${lang === 'ar' ? 'اتصل للتفاصيل' : 'Contact Us'}</a>`
-                : `<div class="price-badge">$${it.price}</div>`
+                : `<div class="price-badge">$${it.minOrderPrice}</div>`
               }
             </div>
+            <div class="meta"><strong>${lang === 'ar' ? 'الطلب:' : 'Order:'}</strong> ${it.minOrderText}</div>
             ${isSeasonal ? `<span class="tag">${lang === 'ar' ? 'حسب الموسم والطلب' : 'Seasonal / Made to order'}</span>` : ''}
           </div>
           <div class="card-footer">
             <span class="unit-note">${it.isUnconfirmed ? (lang === 'ar' ? 'السعر يحدد عند الطلب' : 'Price upon request') : (lang === 'ar' ? 'إضافة للسلة' : 'Add to order')}</span>
             ${it.isUnconfirmed ? '' : `
               <div class="qty-controls">
-                ${qty > 0 ? `<button class="qty-btn" onclick="updateQty(${it.id}, -1)">−</button><span class="qty-val">${qty}</span>` : ''}
-                <button class="qty-btn add" onclick="updateQty(${it.id}, 1)">＋</button>
+                ${qty > 0 ? `<button class="qty-btn" onclick="updateQty(${it.id}, -1)">-</button><span class="qty-val">${qty}</span>` : ''}
+                <button class="qty-btn add" onclick="updateQty(${it.id}, 1)">+</button>
               </div>
             `}
           </div>
@@ -314,19 +297,16 @@
   }
 
   function sendWhatsApp() {
-    let lines = [lang === "ar" ? "🌟 *طلب جديد من متجر أطايب (Atayeb by Samar)* 🌟\n" : "🌟 *New Order from Atayeb by Samar* 🌟\n"];
+    let lines = [lang === "ar" ? "مرحباً أطايب، أود طلب الأصناف التالية:" : "Hello Atayeb, I would like to order:"];
     let total = 0;
     for (const [id, qty] of Object.entries(cart)) {
       const it = items.find(x => x.id == id);
       if (!it) continue;
-      const sub = it.price * qty;
+      const sub = it.minOrderPrice * qty;
       total += sub;
-      lines.push(`▪️ *${it.ar}* (${it.en})\n   الكمية: ${qty} — السعر: $${sub}`);
+      lines.push(`• ${qty}x ${it.ar} (${it.en}) — [${it.minOrderText}] = $${sub}`);
     }
-    lines.push(`\n──────────────────`);
-    lines.push(`💰 *${lang === "ar" ? "المجموع الإجمالي" : "Total Amount"}: $${total.toFixed(2)}*`);
-    lines.push(`\n✨ يرجى تأكيد الطلب وتحديد موعد التوصيل. شكراً لاختياركم أطايب!`);
-    
+    lines.push(`\n*${lang === "ar" ? "المجموع التقريبي" : "Estimated Total"}: $${total.toFixed(2)}*`);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
   }
 
