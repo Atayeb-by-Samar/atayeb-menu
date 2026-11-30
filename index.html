@@ -29,14 +29,11 @@
       padding-bottom: 105px;
     }
 
-    /* Decorative Hero Header */
     header {
-      background:
-        linear-gradient(180deg, rgba(47, 26, 13, 0.86) 0%, rgba(74, 44, 24, 0.92) 100%),
-        url('images/hero-maamoul.jpg') center/cover no-repeat;
+      background: linear-gradient(180deg, #2F1A0D 0%, #4A2C18 100%);
       color: #FFFDF9;
       text-align: center;
-      padding: 36px 16px 28px;
+      padding: 34px 16px 26px;
       border-bottom: 3px solid var(--accent);
       position: relative;
       box-shadow: 0 4px 20px rgba(47, 26, 13, 0.18);
@@ -76,7 +73,6 @@
       top: 16px;
       left: 16px;
       background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
       color: #FFF;
       border: 1px solid rgba(255, 255, 255, 0.32);
       padding: 5px 14px;
@@ -89,67 +85,9 @@
     }
     .lang-btn:hover { background: rgba(255, 255, 255, 0.25); }
 
-    /* Decorative Bakery Photo Strip */
-    .showcase-wrap {
-      max-width: 920px;
-      margin: 18px auto 6px;
-      padding: 0 14px;
-    }
-    .showcase-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .showcase-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .showcase-strip {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .showcase-strip::-webkit-scrollbar { display: none; }
-    .showcase-item {
-      flex: 0 0 135px;
-      height: 105px;
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      border: 2px solid var(--card);
-      box-shadow: 0 4px 12px rgba(74, 44, 24, 0.1);
-      background: var(--accent-soft);
-    }
-    .showcase-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .showcase-item:hover img { transform: scale(1.06); }
-    .showcase-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      background: linear-gradient(transparent, rgba(35, 18, 8, 0.85));
-      color: #FFF;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 14px 8px 6px;
-      text-align: center;
-    }
-
-    /* Search & Category Tabs */
     .controls {
       max-width: 920px;
-      margin: 12px auto 8px;
+      margin: 16px auto 8px;
       padding: 0 14px;
     }
     .search-box {
@@ -193,7 +131,6 @@
       box-shadow: 0 3px 10px rgba(74, 44, 24, 0.18);
     }
 
-    /* Product Cards Grid */
     .grid {
       max-width: 920px;
       margin: 10px auto;
@@ -264,7 +201,6 @@
       text-decoration: none;
     }
 
-    /* Clean Unit Pill */
     .unit-pill {
       display: inline-flex;
       align-items: center;
@@ -333,7 +269,6 @@
       font-size: 0.95rem;
     }
 
-    /* Floating WhatsApp Cart Bar */
     .cart-bar {
       position: fixed;
       bottom: 16px;
@@ -373,19 +308,6 @@
       padding: 40px 16px;
       color: var(--muted);
     }
-    .local-file-wrap {
-      margin-top: 12px;
-    }
-    .local-file-label {
-      display: inline-block;
-      background: var(--primary);
-      color: #FFF;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
@@ -397,43 +319,6 @@
   <div class="brand-ar">أطايب — حلويات ومخبوزات منزلية</div>
   <div class="subtitle" id="subText">تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً</div>
 </header>
-
-<!-- Decorative Bakery Photo Gallery (from your portfolio PDF) -->
-<section class="showcase-wrap" aria-label="Bakery Highlights">
-  <div class="showcase-header">
-    <div class="showcase-title" id="galleryTitle">✨ من مطبخ أطايب — لمحة عن إبداعاتنا</div>
-  </div>
-  <div class="showcase-strip" id="showcaseStrip">
-    <div class="showcase-item">
-      <img src="images/cinnamon-rolls.jpg" alt="Cinnamon Rolls" width="135" height="105" loading="lazy" decoding="async" onerror="this.style.opacity='0.25'">
-      <div class="showcase-caption" data-ar="سينامون رولز" data-en="Cinnamon Rolls">سينامون رولز</div>
-    </div>
-    <div class="showcase-item">
-      <img src="images/eclairs.jpg" alt="Chocolate Eclairs" width="135" height="105" loading="lazy" decoding="async" onerror="this.style.opacity='0.25'">
-      <div class="showcase-caption" data-ar="إكلير شوكولا" data-en="Chocolate Eclairs">إكلير شوكولا</div>
-    </div>
-    <div class="showcase-item">
-      <img src="images/date-cake.jpg" alt="Date Cake with Caramel" width="135" height="105" loading="lazy" decoding="async" onerror="this.style.opacity='0.25'">
-      <div class="showcase-caption" data-ar="كيك التمر بالكراميل" data-en="Caramel Date Cake">كيك التمر بالكراميل</div>
-    </div>
-    <div class="showcase-item">
-      <img src="images/brownies.jpg" alt="Fudge Brownies Tray" width="135" height="105" loading="lazy" decoding="async" onerror="this.style.opacity='0.25'">
-      <div class="showcase-caption" data-ar="قالب براونيز" data-en="Brownies Tray">قالب براونيز</div>
-    </div>
-    <div class="showcase-item">
-      <img src="images/cheesecake.jpg" alt="Berry Cheesecake" width="135" height="105" loading="lazy" decoding="async" onerror="this.style.opacity='0.25'">
-      <div class="showcase-caption" data-ar="تشيز كيك" data-en="Cheesecake">تشيز كيك</div>
-    </div>
-    <div class="showcase-item">
-      <img src="images/brioche.jpg" alt="Fresh Baked Brioche" width="135" height="105" loading="lazy" decoding="async" onerror="this.style.opacity='0.25'">
-      <div class="showcase-caption" data-ar="بريوش طازج" data-en="Fresh Brioche">بريوش طازج</div>
-    </div>
-    <div class="showcase-item">
-      <img src="images/maamoul.jpg" alt="Assorted Maamoul" width="135" height="105" loading="lazy" decoding="async" onerror="this.style.opacity='0.25'">
-      <div class="showcase-caption" data-ar="معمول مشكّل" data-en="Assorted Maamoul">معمول مشكّل</div>
-    </div>
-  </div>
-</section>
 
 <div class="controls">
   <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن صنف... (مثال: سينامون، كيك، كوكيز، إكلير)" oninput="render()" />
@@ -453,7 +338,6 @@
 </div>
 
 <script>
-  // ملف التسعير المعتمد على GitHub
   const WORKER_URL = "atayeb by samar master pricing.xlsx";
   const WHATSAPP_NUMBER = "96171221324";
 
@@ -470,6 +354,10 @@
     { id: "arabic", ar: "معمول وكعك", en: "Maamoul & Kaak" }
   ];
 
+  function fixDozen(str) {
+    return String(str || "").replace(/دستة/g, "دزينة").trim();
+  }
+
   function detectCategory(enName) {
     const n = enName.toLowerCase();
     if (n.includes("brioche") || n.includes("roll") || n.includes("donut") || n.includes("eclair")) return "rolls";
@@ -479,22 +367,20 @@
     return "cakes";
   }
 
-  /**
-   * 1. Clean Pricing & Unit Logic:
-   * Strips out all "Min Order" clutter and formats cleanly as:
-   * - دزينة / Dozen
-   * - قالب / Tray (Mold)
-   * - كيلو / Kg
-   * - قطعة / Piece
-   */
+  function parsePrice(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    const cleaned = String(val || "").replace(/[^0-9.]/g, "");
+    const num = parseFloat(cleaned);
+    return Number.isFinite(num) ? num : 0;
+  }
+
   function resolveCleanUnitAndPrice(row) {
     const en = String(row[2] || "").toLowerCase();
-    const yieldCol = String(row[3] || "");
-    const rawOrderCol = String(row[4] || "");
-    const priceCol6 = parseFloat(row[6]) || 0; // سعر الدزينة / القالب العادي
-    const priceCol7 = parseFloat(row[7]) || 0; // السعر النهائي للوحدة المعروضة
+    const yieldCol = fixDozen(row[3] || "");
+    const rawOrderCol = fixDozen(row[4] || "");
+    const priceCol6 = parsePrice(row[6]);
+    const priceCol7 = parsePrice(row[7]);
 
-    // 1. Eclairs: Strictly per Dozen (12 large or 12 mini)
     if (en.includes("eclair")) {
       return {
         price: priceCol6 || priceCol7,
@@ -505,7 +391,6 @@
       };
     }
 
-    // 2. Brownies: Sold per قالب (9 pieces tray)
     if (en.includes("brownie")) {
       return {
         price: priceCol7 || priceCol6,
@@ -516,10 +401,9 @@
       };
     }
 
-    // 3. Large Individual Cookies (Triple Choco, Classic Choc Chip, Red Velvet)
     if (yieldCol.includes("كوكيز كبيرة") || rawOrderCol.includes("حبة واحدة")) {
       return {
-        price: priceCol7,
+        price: priceCol7 || priceCol6,
         unitShortAr: "للقطعة",
         unitShortEn: "per Piece",
         unitLabelAr: "قطعة كبيرة (حبة)",
@@ -527,10 +411,9 @@
       };
     }
 
-    // 4. Cinnamon Rolls (Sold per Dozen or Half Dozen cleanly)
     if (en.includes("cinnamon")) {
       return {
-        price: priceCol7,
+        price: priceCol7 || priceCol6,
         unitShortAr: "نصف دزينة",
         unitShortEn: "Half Dozen",
         unitLabelAr: "نصف دزينة (6 قطع مع الصوص)",
@@ -538,10 +421,9 @@
       };
     }
 
-    // 5. Maamoul (Sold per Kilo)
     if (en.includes("maamoul")) {
       return {
-        price: priceCol6,
+        price: priceCol6 || priceCol7,
         unitShortAr: "لكل كيلو",
         unitShortEn: "per Kg",
         unitLabelAr: "1 كيلو (~33-40 حبة)",
@@ -549,7 +431,6 @@
       };
     }
 
-    // 6. Cakes, Cheesecakes, Tarts, Banana Bread -> قالب
     if (
       en.includes("cake") ||
       en.includes("tart") ||
@@ -565,7 +446,6 @@
       };
     }
 
-    // 7. Brioche, Savory/Sweet Rolls, Kaak, Cupcakes, Gingerbread Cookies -> دزينة
     return {
       price: priceCol6 || priceCol7,
       unitShortAr: "لكل دزينة",
@@ -575,93 +455,62 @@
     };
   }
 
-  function parseWorkbookBuffer(arrayBuffer) {
-    const workbook = XLSX.read(arrayBuffer, { type: "array" });
-    const sheetName = workbook.SheetNames.includes("ملخص المنتجات والأسعار")
-      ? "ملخص المنتجات والأسعار"
-      : workbook.SheetNames[0];
-    const sheet = workbook.Sheets[sheetName];
-    if (!sheet) throw new Error("Sheet not found");
-
-    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-
-    items = [];
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i];
-      if (!r || !r.length) continue;
-      const ar = String(r[1] || "").replace(/دستة/g, "دزينة").trim();
-      const en = String(r[2] || "").trim();
-      if (!ar && !en) continue;
-      const parsedId = parseInt(r[0], 10);
-      const id = Number.isNaN(parsedId) ? i + 1 : parsedId;
-      const note = String(r[8] || "").replace(/دستة/g, "دزينة").trim();
-      const isUnconfirmed = note.includes("ما زال لم يتم تأكيد السعر");
-
-      const pricing = resolveCleanUnitAndPrice(r);
-
-      items.push({
-        id,
-        ar,
-        en,
-        price: pricing.price,
-        unitShortAr: pricing.unitShortAr,
-        unitShortEn: pricing.unitShortEn,
-        unitLabelAr: pricing.unitLabelAr,
-        unitLabelEn: pricing.unitLabelEn,
-        note,
-        isUnconfirmed,
-        cat: detectCategory(en)
-      });
-    }
-
-    if (!items.length) throw new Error("No items found");
-    renderTabs();
-    render();
-  }
-
-  function handleLocalExcelUpload(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      try {
-        parseWorkbookBuffer(new Uint8Array(e.target.result));
-      } catch (err) {
-        document.getElementById("statusMsg").innerText =
-          "تعذر قراءة ملف Excel المحدد. تأكد من تنسيق الأعمدة.";
-      }
-    };
-    reader.readAsArrayBuffer(file);
-  }
-
   async function loadExcelMenu() {
-    const candidates = [
-      encodeURI(WORKER_URL),
-      WORKER_URL,
-      "./atayeb%20by%20samar%20master%20pricing.xlsx"
-    ];
+    try {
+      const response = await fetch(encodeURI(WORKER_URL), { cache: "no-store" });
+      if (!response.ok) throw new Error("Network error");
+      const arrayBuffer = await response.arrayBuffer();
 
-    for (const url of candidates) {
-      try {
-        const response = await fetch(url, { cache: "no-store" });
-        if (!response.ok) continue;
-        const arrayBuffer = await response.arrayBuffer();
-        parseWorkbookBuffer(arrayBuffer);
-        return;
-      } catch (err) {
-        // Try next candidate or show file fallback
+      const workbook = XLSX.read(arrayBuffer, { type: "array" });
+      const sheetName = workbook.SheetNames.includes("ملخص المنتجات والأسعار")
+        ? "ملخص المنتجات والأسعار"
+        : workbook.SheetNames[0];
+      const sheet = workbook.Sheets[sheetName];
+      if (!sheet) throw new Error("Sheet not found");
+
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+      items = [];
+      for (const r of rows) {
+        if (!r || !r.length) continue;
+        const id = parseInt(r[0], 10);
+        if (Number.isNaN(id)) continue;
+
+        const ar = fixDozen(r[1] || "");
+        const en = String(r[2] || "").trim();
+        if (!ar && !en) continue;
+
+        const note = fixDozen(r[8] || "");
+        const isUnconfirmed = note.includes("ما زال لم يتم تأكيد السعر");
+        const pricing = resolveCleanUnitAndPrice(r);
+
+        items.push({
+          id,
+          ar,
+          en,
+          price: pricing.price,
+          unitShortAr: pricing.unitShortAr,
+          unitShortEn: pricing.unitShortEn,
+          unitLabelAr: pricing.unitLabelAr,
+          unitLabelEn: pricing.unitLabelEn,
+          note,
+          isUnconfirmed,
+          cat: detectCategory(en)
+        });
       }
-    }
 
-    document.getElementById("statusMsg").innerHTML = `
-      <div>تعذر قراءة ملف Excel تلقائياً (قد يحدث ذلك عند فتح الملف محلياً أو أثناء النشر).</div>
-      <div class="local-file-wrap">
-        <label class="local-file-label">
-          اختر ملف Excel يدوياً
-          <input type="file" accept=".xlsx,.xls" style="display:none" onchange="handleLocalExcelUpload(event)">
-        </label>
-      </div>
-    `;
+      if (!items.length) {
+        document.getElementById("statusMsg").innerText =
+          "لم يتم العثور على أصناف في ورقة العمل. تأكد من أعمدة ملف Excel.";
+        return;
+      }
+
+      renderTabs();
+      render();
+    } catch (err) {
+      document.getElementById("statusMsg").innerText =
+        "تعذر قراءة ملف Excel. تأكد من وجود الملف في نفس المجلد وتشغيل الصفحة عبر خادم ويب أو GitHub Pages.";
+    }
   }
 
   function renderTabs() {
@@ -685,19 +534,12 @@
     document.getElementById("subText").innerText = lang === "ar"
       ? "تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً"
       : "Freshly baked to order • Live updated prices";
-    document.getElementById("galleryTitle").innerText = lang === "ar"
-      ? "✨ من مطبخ أطايب — لمحة عن إبداعاتنا"
-      : "✨ From Atayeb's Kitchen — Freshly Baked Highlights";
     document.getElementById("searchInput").placeholder = lang === "ar"
       ? "ابحث عن صنف... (مثال: سينامون، كيك، كوكيز، إكلير)"
       : "Search items... (e.g., Cinnamon, Cake, Cookies, Eclairs)";
     document.getElementById("waBtn").innerText = lang === "ar"
       ? "اطلب عبر واتساب 💬"
       : "Order via WhatsApp 💬";
-
-    document.querySelectorAll(".showcase-caption").forEach(el => {
-      el.innerText = lang === "ar" ? el.dataset.ar : el.dataset.en;
-    });
 
     renderTabs();
     render();
@@ -706,7 +548,7 @@
 
   function updateQty(id, delta) {
     const item = items.find(x => x.id == id);
-    if (item && item.isUnconfirmed) return;
+    if (!item || item.isUnconfirmed) return;
     cart[id] = (cart[id] || 0) + delta;
     if (cart[id] <= 0) delete cart[id];
     render();
@@ -735,11 +577,11 @@
   }
 
   function render() {
-    const q = document.getElementById("searchInput").value.toLowerCase();
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
     const grid = document.getElementById("menuGrid");
     const filtered = items.filter(it => {
       const matchCat = activeCat === "all" || it.cat === activeCat;
-      const matchSearch = it.ar.toLowerCase().includes(q) || it.en.toLowerCase().includes(q);
+      const matchSearch = !q || it.ar.toLowerCase().includes(q) || it.en.toLowerCase().includes(q);
       return matchCat && matchSearch;
     });
 
@@ -766,7 +608,7 @@
                 ${it.isUnconfirmed
                   ? `<a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lang === 'ar'
                       ? `مرحباً أطايب ✨، أود الاستفسار عن سعر وتفاصيل: *${it.ar}*`
-                      : `Hello Atayeb ✨, I would like to inquire about the price & details for: *${it.en}*`)}" target="_blank" class="price-badge contact">${lang === 'ar' ? 'تواصل للسعر' : 'Ask Price'}</a>`
+                      : `Hello Atayeb ✨, I would like to inquire about the price & details for: *${it.en}*`)}" target="_blank" rel="noopener noreferrer" class="price-badge contact">${lang === 'ar' ? 'تواصل للسعر' : 'Ask Price'}</a>`
                   : `<div class="price-badge">$${it.price}</div><span class="price-unit-sub">${unitShort}</span>`
                 }
               </div>
@@ -793,9 +635,6 @@
     }).join("");
   }
 
-  /**
-   * 3. Catchy & Professional WhatsApp Checkout Message
-   */
   function sendWhatsApp() {
     let total = 0;
     let totalUnits = 0;
@@ -815,38 +654,36 @@
       }
     }
 
+    if (!totalUnits) return;
+
     const divider = "━━━━━━━━━━━━━━━━━━━━";
-    let msg = "";
+    const msg = lang === "ar"
+      ? [
+          "✨ *طلب جديد — Atayeb by Samar (أطايب)* ✨",
+          "مرحباً سمر، أرغب بتأكيد الطلب التالي:",
+          divider,
+          ...itemLines,
+          divider,
+          `🛍️ *عدد الطلبات:* ${totalUnits}`,
+          `💰 *المجموع الإجمالي:* *$${total.toFixed(2)}*`,
+          "",
+          "📍 *موعد التسليم / العنوان:* (يرجى التحديد)",
+          "شكراً لكم! 🤍🧁"
+        ].join("\n")
+      : [
+          "✨ *New Order — Atayeb by Samar* ✨",
+          "Hello Samar! I would like to place the following order:",
+          divider,
+          ...itemLines,
+          divider,
+          `🛍️ *Total Items:* ${totalUnits}`,
+          `💰 *Estimated Total:* *$${total.toFixed(2)}*`,
+          "",
+          "📍 *Preferred Date / Location:* (Please specify)",
+          "Thank you! 🤍🧁"
+        ].join("\n");
 
-    if (lang === "ar") {
-      msg = [
-        "✨ *طلب جديد — Atayeb by Samar (أطايب)* ✨",
-        "مرحباً سمر، أرغب بتأكيد الطلب التالي:",
-        divider,
-        ...itemLines,
-        divider,
-        `🛍️ *عدد الطلبات:* ${totalUnits}`,
-        `💰 *المجموع الإجمالي:* *$${total.toFixed(2)}*`,
-        "",
-        "📍 *موعد التسليم / العنوان:* (يرجى التحديد)",
-        "شكراً لكم! 🤍🧁"
-      ].join("\n");
-    } else {
-      msg = [
-        "✨ *New Order — Atayeb by Samar* ✨",
-        "Hello Samar! I would like to place the following order:",
-        divider,
-        ...itemLines,
-        divider,
-        `🛍️ *Total Items:* ${totalUnits}`,
-        `💰 *Estimated Total:* *$${total.toFixed(2)}*`,
-        "",
-        "📍 *Preferred Date / Location:* (Please specify)",
-        "Thank you! 🤍🧁"
-      ].join("\n");
-    }
-
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
   }
 
   loadExcelMenu();
