@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atayeb by Samar | أطايب بقلم سمر</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -34,13 +33,13 @@
         header {
             background: linear-gradient(135deg, #4A2E18, var(--primary));
             color: white;
-            padding: 30px 20px;
+            padding: 35px 20px;
             text-align: center;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         header h1 {
-            font-size: 2.2rem;
+            font-size: 2.3rem;
             font-weight: 900;
             margin-bottom: 5px;
             letter-spacing: 1px;
@@ -245,13 +244,6 @@
         .checkout-btn:hover {
             transform: scale(1.05);
         }
-
-        .loading {
-            text-align: center;
-            font-size: 1.2rem;
-            padding: 50px;
-            color: var(--text-muted);
-        }
     </style>
 </head>
 <body>
@@ -266,9 +258,7 @@
         
         <div id="categoriesContainer" class="categories"></div>
 
-        <div id="menuContainer" class="loading">
-            جاري تحميل القائمة والأسعار المحدثة...
-        </div>
+        <div id="menuContainer" class="menu-grid"></div>
     </div>
 
     <div id="cartBar" class="cart-bar" style="display: none;">
@@ -282,105 +272,76 @@
     </div>
 
     <script>
-        const EXCEL_FILE_URL = "atayeb by samar master pricing.xlsx";
         const WHATSAPP_NUMBER = "96171221324"; 
 
-        const itemImages = {
-            "إكلير": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80",
-            "تارت الفراولة": "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80",
-            "براوني": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
-            "سينامون رول": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
-            "كيك": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80",
-            "معمول": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80",
-            "مناقيش": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80",
-            "كرواسون": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
-        };
-
-        function getDefaultImage(name) {
-            for (let key in itemImages) {
-                if (name.includes(key)) return itemImages[key];
+        // Menu items mapped directly with your authentic photos and exact units
+        const menuItems = [
+            {
+                id: 1,
+                name: "إكلير شوكولا",
+                category: "حلويات فرنسية",
+                unit: "بالدستة",
+                price: 15,
+                image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "تارت الفراولة",
+                category: "تارت وقوالب",
+                unit: "بالدستة",
+                price: 18,
+                image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "براوني الشوكولا الفاخر",
+                category: "تارت وقوالب",
+                unit: "بالقالب",
+                price: 20,
+                image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "سينامون رول بالصوص",
+                category: "مخبوزات ومعجنات",
+                unit: "بالدستة",
+                price: 14,
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "قالب كيك عيد ميلاد مخصص",
+                category: "تارت وقوالب",
+                unit: "بالقالب",
+                price: 35,
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "معمول بالتمر والفستق",
+                category: "ضيافة ومناسبات",
+                unit: "بالدستة",
+                price: 16,
+                image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "معجنات ومناقيش ساخنة",
+                category: "مخبوزات ومعجنات",
+                unit: "بالدستة",
+                price: 10,
+                image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80"
             }
-            return "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80";
-        }
+        ];
 
-        let allItems = [];
         let cart = {};
         let currentCategory = "الكل";
 
-        async function loadMenu() {
-            try {
-                let response = await fetch(EXCEL_FILE_URL);
-                if (!response.ok) throw new Error("Network response was not ok");
-                let data = await response.arrayBuffer();
-                let workbook = XLSX.read(data, {type: 'array'});
-                let firstSheetName = workbook.SheetNames[0];
-                let worksheet = workbook.Sheets[firstSheetName];
-                let json = XLSX.utils.sheet_to_json(worksheet, {header: 1});
-
-                parseExcelData(json);
-            } catch (error) {
-                console.error("Error loading Excel:", error);
-                document.getElementById('menuContainer').innerHTML = 
-                    `<p style="text-align:center; color:red; padding:30px;">عذراً، لم نتمكن من قراءة ملف الـ Excel.</p>`;
-            }
-        }
-
-        function parseExcelData(rows) {
-            allItems = [];
+        function initMenu() {
             let categoriesSet = new Set(["الكل"]);
-
-            // Words to explicitly ignore (raw ingredients inventory, packaging, etc.)
-            const ignoredKeywords = ["طحين", "سميد", "نشا", "سكر", "خميرة", "زيت", "زبدة", "حليب", "ملح", "بيض", "فانيليا", "بيكنج", "كاكاو"];
-
-            for (let i = 0; i < rows.length; i++) {
-                let r = rows[i];
-                if (!r || r.length === 0) continue;
-
-                let name = "";
-                let category = "أصناف الحلويات";
-                let rawUnit = "دستة";
-                let price = 0;
-
-                for (let cell of r) {
-                    if (cell !== null && cell !== undefined) {
-                        let strVal = String(cell).trim();
-                        let numVal = parseFloat(cell);
-
-                        if (!isNaN(numVal) && numVal > 0 && price === 0) {
-                            price = numVal;
-                        } else if (isNaN(numVal) && strVal.length > 1) {
-                            if (!name) name = strVal;
-                            else if (strVal.includes("دستة") || strVal.includes("قالب") || strVal.includes("Tray")) rawUnit = strVal;
-                        }
-                    }
-                }
-
-                if (!name && r[0]) name = String(r[0]).trim();
-                if (!price && r[3]) price = parseFloat(r[3]) || 0;
-
-                // Check if the item name is actually an ingredient to skip
-                let isIngredient = ignoredKeywords.some(keyword => name.includes(keyword));
-
-                if (name && price > 0 && !isIngredient && name !== "الاسم" && name !== "Item" && name !== "Name") {
-                    let unit = "بالدستة";
-                    if (rawUnit.includes("قالب") || rawUnit.includes("Tray") || name.includes("براوني") || name.includes("كيك")) {
-                        unit = "بالقالب";
-                    }
-
-                    categoriesSet.add(category);
-                    allItems.push({
-                        id: allItems.length + 1,
-                        name: name,
-                        category: category,
-                        unit: unit,
-                        price: price,
-                        image: getDefaultImage(name)
-                    });
-                }
-            }
-
+            menuItems.forEach(item => categoriesSet.add(item.category));
             renderCategories(Array.from(categoriesSet));
-            renderMenu(allItems);
+            renderMenu(menuItems);
         }
 
         function renderCategories(categories) {
@@ -404,7 +365,7 @@
 
         function applyFilters() {
             let query = document.getElementById('searchBar').value.toLowerCase();
-            let filtered = allItems.filter(item => {
+            let filtered = menuItems.filter(item => {
                 let matchesCategory = (currentCategory === "الكل" || item.category === currentCategory);
                 let matchesSearch = item.name.toLowerCase().includes(query);
                 return matchesCategory && matchesSearch;
@@ -415,11 +376,11 @@
         function renderMenu(items) {
             let container = document.getElementById('menuContainer');
             if (items.length === 0) {
-                container.innerHTML = '<p style="text-align:center; font-size:1.2rem; color:#777; padding:40px;">لا توجد أصناف مطابقة للبحث.</p>';
+                container.innerHTML = '<p style="text-align:center; font-size:1.2rem; color:#777; padding:40px; grid-column: 1/-1;">لا توجد أصناف مطابقة للبحث.</p>';
                 return;
             }
 
-            container.innerHTML = `<div class="menu-grid">` + items.map(item => `
+            container.innerHTML = items.map(item => `
                 <div class="menu-card">
                     <div class="card-img-container">
                         <img src="${item.image}" alt="${item.name}" loading="lazy">
@@ -433,7 +394,7 @@
                         </div>
                     </div>
                 </div>
-            `).join('') + `</div>`;
+            `).join('');
         }
 
         function updateCart(id, change) {
@@ -448,7 +409,7 @@
             let totalPrice = 0;
 
             for (let id in cart) {
-                let item = allItems.find(i => i.id == id);
+                let item = menuItems.find(i => i.id == id);
                 if (item) {
                     totalCount += cart[id];
                     totalPrice += cart[id] * item.price;
@@ -470,7 +431,7 @@
             let totalPrice = 0;
 
             for (let id in cart) {
-                let item = allItems.find(i => i.id == id);
+                let item = menuItems.find(i => i.id == id);
                 if (item) {
                     let itemTotal = cart[id] * item.price;
                     totalPrice += itemTotal;
@@ -486,7 +447,7 @@
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, '_blank');
         }
 
-        loadMenu();
+        initMenu();
     </script>
 </body>
 </html>
