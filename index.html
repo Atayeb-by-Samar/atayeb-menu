@@ -321,7 +321,7 @@
             } catch (error) {
                 console.error("Error loading Excel:", error);
                 document.getElementById('menuContainer').innerHTML = 
-                    `<p style="text-align:center; color:red; padding:30px;">عذراً، لم نتمكن من قراءة ملف الـ Excel. تأكد من أن اسم الملف في المستودع مطابق تماماً لـ:<br><b>atayeb by samar master pricing.xlsx</b></p>`;
+                    `<p style="text-align:center; color:red; padding:30px;">عذراً، لم نتمكن من قراءة ملف الـ Excel.</p>`;
             }
         }
 
@@ -329,51 +329,39 @@
             allItems = [];
             let categoriesSet = new Set(["الكل"]);
 
-            // Scans every row and automatically extracts text/prices regardless of exact column indices
+            // Words to explicitly ignore (raw ingredients inventory, packaging, etc.)
+            const ignoredKeywords = ["طحين", "سميد", "نشا", "سكر", "خميرة", "زيت", "زبدة", "حليب", "ملح", "بيض", "فانيليا", "بيكنج", "كاكاو"];
+
             for (let i = 0; i < rows.length; i++) {
                 let r = rows[i];
                 if (!r || r.length === 0) continue;
 
                 let name = "";
-                let category = "أصناف مميزة";
+                let category = "أصناف الحلويات";
                 let rawUnit = "دستة";
                 let price = 0;
 
-                // Smart cell finder across the row
                 for (let cell of r) {
                     if (cell !== null && cell !== undefined) {
                         let strVal = String(cell).trim();
                         let numVal = parseFloat(cell);
 
-                        // If it's a number and we don't have a price yet, it's likely the price
-                        if (!isNaN(numVal) && numVal > 0 && price === 0 && strVal !== name) {
+                        if (!isNaN(numVal) && numVal > 0 && price === 0) {
                             price = numVal;
-                        } 
-                        // If it's text and looks like a name/category/unit
-                        else if (isNaN(numVal) && strVal.length > 1) {
-                            if (!name && i > 0) { // Skip header row if possible
-                                name = strVal;
-                            } else if (strVal.includes("دستة") || strVal.includes("قالب") || strVal.includes("Tray")) {
-                                rawUnit = strVal;
-                            } else if (!category || category === "أصناف مميزة") {
-                                category = strVal;
-                            }
+                        } else if (isNaN(numVal) && strVal.length > 1) {
+                            if (!name) name = strVal;
+                            else if (strVal.includes("دستة") || strVal.includes("قالب") || strVal.includes("Tray")) rawUnit = strVal;
                         }
                     }
                 }
 
-                // Fallback direct column assignment if smart scan misses
                 if (!name && r[0]) name = String(r[0]).trim();
-                if (r[1] && isNaN(r[1]) && String(r[1]).length > 1) category = String(r[1]).trim();
-                if (r[2]) rawUnit = String(r[2]).trim();
-                if (!price) {
-                    for (let val of r) {
-                        let p = parseFloat(val);
-                        if (!isNaN(p) && p > 0 && p < 1000) { price = p; break; }
-                    }
-                }
+                if (!price && r[3]) price = parseFloat(r[3]) || 0;
 
-                if (name && price > 0 && name !== "الاسم" && name !== "Item" && name !== "Name") {
+                // Check if the item name is actually an ingredient to skip
+                let isIngredient = ignoredKeywords.some(keyword => name.includes(keyword));
+
+                if (name && price > 0 && !isIngredient && name !== "الاسم" && name !== "Item" && name !== "Name") {
                     let unit = "بالدستة";
                     if (rawUnit.includes("قالب") || rawUnit.includes("Tray") || name.includes("براوني") || name.includes("كيك")) {
                         unit = "بالقالب";
@@ -389,11 +377,6 @@
                         image: getDefaultImage(name)
                     });
                 }
-            }
-
-            if (allItems.length === 0) {
-                document.getElementById('menuContainer').innerHTML = '<p style="text-align:center; padding:40px; color:#555;">لم يتم العثور على أصناف داخل ملف الـ Excel. تأكد من أن الأعمدة تحتوي على أسماء الأصناف والأسعار.</p>';
-                return;
             }
 
             renderCategories(Array.from(categoriesSet));
