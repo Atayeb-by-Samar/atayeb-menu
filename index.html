@@ -4,103 +4,176 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atayeb by Samar — أطايب | Menu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <!-- SheetJS library to read .xlsx files directly -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://sheetjs.com"></script>
   <style>
     :root {
-      --bg: #FAF6F0;
+      --bg: #FFF5F8;
       --card: #FFFFFF;
       --primary: #4A2C18;
-      --primary-dark: #2F1A0D;
-      --accent: #C58F4B;
-      --accent-soft: #F5E9D6;
-      --text: #2B1D14;
-      --muted: #7A6658;
-      --border: #E8DEC8;
+      --primary-dark: #361E0F;
+      --pink-main: #F4A6B8;
+      --pink-light: #FCE4EC;
+      --pink-soft: #FFF0F5;
+      --pink-border: #F3C6D3;
+      --accent: #C96B84;
+      --text: #3B2214;
+      --muted: #85636B;
       --whatsapp: #25D366;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
+      background-image: radial-gradient(#F8D7E3 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--text);
-      padding-bottom: 105px;
+      padding-bottom: 110px;
     }
 
+    /* Header & Logo Title */
     header {
-      background: linear-gradient(180deg, #2F1A0D 0%, #4A2C18 100%);
-      color: #FFFDF9;
+      background: linear-gradient(180deg, #FCE1EA 0%, #FFF7FA 100%);
+      color: var(--primary);
       text-align: center;
-      padding: 34px 16px 26px;
-      border-bottom: 3px solid var(--accent);
+      padding: 28px 16px 24px;
+      border-bottom: 3px solid var(--pink-main);
       position: relative;
-      box-shadow: 0 4px 20px rgba(47, 26, 13, 0.18);
+      box-shadow: 0 6px 24px rgba(201, 107, 132, 0.14);
+    }
+    .lang-btn {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1.5px solid var(--pink-main);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(201, 107, 132, 0.12);
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover {
+      background: var(--pink-light);
+      transform: translateY(-1px);
+    }
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .brand-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 18px rgba(74, 44, 24, 0.16);
+      background: #FFF;
     }
     .brand-badge {
       display: inline-block;
       font-size: 0.72rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: #F5D5A3;
-      border: 1px solid rgba(245, 213, 163, 0.45);
-      padding: 3px 12px;
+      color: var(--accent);
+      border: 1px solid var(--pink-border);
+      padding: 3px 14px;
       border-radius: 20px;
-      margin-bottom: 8px;
-      background: rgba(255, 255, 255, 0.06);
+      background: #FFFFFF;
+      font-weight: 700;
     }
     .brand-en {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      letter-spacing: 1px;
-      color: #F8DFB4;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--primary);
       line-height: 1.15;
     }
     .brand-ar {
       font-size: 1.2rem;
       font-weight: 800;
-      margin-top: 4px;
-      color: #FFFFFF;
+      color: var(--accent);
     }
     .subtitle {
       font-size: 0.85rem;
-      color: #E7D5BA;
+      color: var(--muted);
       margin-top: 6px;
+      font-weight: 600;
     }
-    .lang-btn {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFF;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .lang-btn:hover { background: rgba(255, 255, 255, 0.25); }
 
+    /* Random Bakery Vibe Photo Strip */
+    .vibe-strip-wrap {
+      max-width: 940px;
+      margin: 16px auto 4px;
+      padding: 0 14px;
+    }
+    .vibe-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+    .vibe-strip::-webkit-scrollbar { display: none; }
+    .vibe-photo-card {
+      flex: 0 0 155px;
+      height: 155px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(201, 107, 132, 0.16);
+      background: var(--pink-light);
+      scroll-snap-align: start;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+    .vibe-photo-card:hover {
+      transform: scale(1.03);
+    }
+    .vibe-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      display: block;
+    }
+    .vibe-photo-card img.loaded {
+      opacity: 1;
+    }
+
+    /* Search & Category Tabs */
     .controls {
-      max-width: 920px;
-      margin: 16px auto 8px;
+      max-width: 940px;
+      margin: 10px auto 8px;
       padding: 0 14px;
     }
     .search-box {
       width: 100%;
       padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-border);
       background: var(--card);
+      color: var(--text);
       font-family: inherit;
       font-size: 0.95rem;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(74, 44, 24, 0.03);
+      box-shadow: 0 4px 12px rgba(201, 107, 132, 0.06);
       outline: none;
+      transition: border-color 0.2s;
     }
     .search-box:focus { border-color: var(--accent); }
     .tabs {
@@ -115,7 +188,7 @@
       white-space: nowrap;
       padding: 7px 16px;
       border-radius: 20px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--pink-border);
       background: var(--card);
       color: var(--primary);
       font-family: inherit;
@@ -128,31 +201,32 @@
       background: var(--primary);
       color: #FFF;
       border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(74, 44, 24, 0.18);
+      box-shadow: 0 4px 12px rgba(74, 44, 24, 0.18);
     }
 
+    /* Menu Cards Grid */
     .grid {
-      max-width: 920px;
+      max-width: 940px;
       margin: 10px auto;
       padding: 0 14px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
     }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 18px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(74, 44, 24, 0.05);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 18px rgba(201, 107, 132, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(74, 44, 24, 0.09);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(201, 107, 132, 0.15);
     }
     .card-top {
       display: flex;
@@ -177,14 +251,14 @@
       flex-shrink: 0;
     }
     .price-badge {
-      background: var(--accent-soft);
+      background: var(--pink-light);
       color: var(--primary);
       font-weight: 800;
       font-size: 1.05rem;
       padding: 4px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       display: inline-block;
-      border: 1px solid rgba(197, 143, 75, 0.3);
+      border: 1px solid var(--pink-main);
     }
     .price-unit-sub {
       display: block;
@@ -193,34 +267,34 @@
       color: var(--accent);
       margin-top: 3px;
     }
-    .price-badge.contact {
-      background: #FFF0F0;
-      color: #9C1C1C;
-      border-color: #F5C2C2;
-      font-size: 0.8rem;
-      text-decoration: none;
-    }
 
-    .unit-pill {
+    /* Minimum Order Side Note & Customer Notes */
+    .notes-area {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .min-order-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      margin-top: 10px;
-      background: #FAF5EC;
-      border: 1px solid #EADBC2;
+      background: var(--pink-soft);
+      border: 1px dashed var(--pink-main);
       color: var(--primary);
-      font-size: 0.8rem;
+      font-size: 0.77rem;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
+      line-height: 1.35;
     }
     .tag {
       display: inline-block;
-      margin-top: 8px;
-      margin-inline-start: 4px;
       font-size: 0.73rem;
-      background: #FFF3CD;
-      color: #856404;
+      background: #FFF6E5;
+      border: 1px solid #F3D9A4;
+      color: #7A5214;
       padding: 3px 9px;
       border-radius: 8px;
       font-weight: 700;
@@ -229,13 +303,14 @@
     .card-footer {
       margin-top: 14px;
       padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed var(--pink-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .unit-note {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -243,12 +318,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
     .qty-btn {
       width: 32px;
       height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--primary);
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
       background: var(--card);
       color: var(--primary);
       font-weight: 800;
@@ -257,7 +333,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.1s;
     }
+    .qty-btn:active { transform: scale(0.94); }
     .qty-btn.add {
       background: var(--primary);
       color: #FFF;
@@ -269,6 +347,7 @@
       font-size: 0.95rem;
     }
 
+    /* Floating WhatsApp Cart Bar */
     .cart-bar {
       position: fixed;
       bottom: 16px;
@@ -276,15 +355,15 @@
       transform: translateX(-50%);
       width: calc(100% - 28px);
       max-width: 620px;
-      background: var(--primary-dark);
+      background: var(--primary);
       color: #FFF;
       padding: 13px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--accent);
+      border-radius: 18px;
+      border: 2px solid var(--pink-main);
       display: none;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 28px rgba(74, 44, 24, 0.28);
       z-index: 100;
     }
     .wa-btn {
@@ -292,7 +371,7 @@
       color: #07260E;
       border: none;
       padding: 10px 18px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-family: inherit;
       font-weight: 800;
       font-size: 0.92rem;
@@ -300,393 +379,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
     }
     .status {
       grid-column: 1 / -1;
       text-align: center;
       padding: 40px 16px;
       color: var(--muted);
+      font-weight: 700;
     }
-  </style>
-</head>
-<body>
-
-<header>
-  <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
-  <div class="brand-badge">Homemade Patisserie &amp; Bakery</div>
-  <div class="brand-en">Atayeb by Samar</div>
-  <div class="brand-ar">أطايب — حلويات ومخبوزات منزلية</div>
-  <div class="subtitle" id="subText">تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً</div>
-</header>
-
-<div class="controls">
-  <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن صنف... (مثال: سينامون، كيك، كوكيز، إكلير)" oninput="render()" />
-  <div class="tabs" id="categoryTabs"></div>
-</div>
-
-<div class="grid" id="menuGrid">
-  <div class="status" id="statusMsg">جاري تحميل القائمة والأسعار المحدّثة من ملف Excel...</div>
-</div>
-
-<div class="cart-bar" id="cartBar">
-  <div>
-    <div style="font-size:0.8rem; color:#E7D5BA;" id="cartCount">0 أصناف</div>
-    <div style="font-size:1.15rem; font-weight:800; color:#F8DFB4;" id="cartTotal">$0.00</div>
-  </div>
-  <button class="wa-btn" onclick="sendWhatsApp()" id="waBtn">اطلب عبر واتساب 💬</button>
-</div>
-
-<script>
-  const WORKER_URL = "atayeb by samar master pricing.xlsx";
-  const WHATSAPP_NUMBER = "96171221324";
-
-  let items = [];
-  let cart = {};
-  let activeCat = "all";
-  let lang = "ar";
-
-  const categories = [
-    { id: "all", ar: "الكل", en: "All" },
-    { id: "rolls", ar: "بريوش ورولز وإكلير", en: "Brioche, Rolls & Eclairs" },
-    { id: "cakes", ar: "كيك وتارت وتشيز كيك", en: "Cakes, Tarts & Cheesecake" },
-    { id: "cookies", ar: "كوكيز وبراونيز", en: "Cookies & Brownies" },
-    { id: "arabic", ar: "معمول وكعك", en: "Maamoul & Kaak" }
-  ];
-
-  function fixDozen(str) {
-    return String(str || "").replace(/دستة/g, "دزينة").trim();
-  }
-
-  function detectCategory(enName) {
-    const n = enName.toLowerCase();
-    if (n.includes("brioche") || n.includes("roll") || n.includes("donut") || n.includes("eclair")) return "rolls";
-    if (n.includes("cake") || n.includes("tart") || n.includes("bread")) return "cakes";
-    if (n.includes("cookie") || n.includes("brownie")) return "cookies";
-    if (n.includes("maamoul") || n.includes("kaak")) return "arabic";
-    return "cakes";
-  }
-
-  function parsePrice(val) {
-    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
-    const cleaned = String(val || "").replace(/[^0-9.]/g, "");
-    const num = parseFloat(cleaned);
-    return Number.isFinite(num) ? num : 0;
-  }
-
-  function resolveCleanUnitAndPrice(row) {
-    const en = String(row[2] || "").toLowerCase();
-    const yieldCol = fixDozen(row[3] || "");
-    const rawOrderCol = fixDozen(row[4] || "");
-    const priceCol6 = parsePrice(row[6]);
-    const priceCol7 = parsePrice(row[7]);
-
-    if (en.includes("eclair")) {
-      return {
-        price: priceCol6 || priceCol7,
-        unitShortAr: "لكل دزينة",
-        unitShortEn: "per Dozen",
-        unitLabelAr: "دزينة (12 قطعة)",
-        unitLabelEn: "1 Dozen (12 pcs)"
-      };
-    }
-
-    if (en.includes("brownie")) {
-      return {
-        price: priceCol7 || priceCol6,
-        unitShortAr: "لكل قالب",
-        unitShortEn: "per Tray (قالب)",
-        unitLabelAr: "قالب كامل (9 قطع)",
-        unitLabelEn: "1 Tray / قالب (9 pcs)"
-      };
-    }
-
-    if (yieldCol.includes("كوكيز كبيرة") || rawOrderCol.includes("حبة واحدة")) {
-      return {
-        price: priceCol7 || priceCol6,
-        unitShortAr: "للقطعة",
-        unitShortEn: "per Piece",
-        unitLabelAr: "قطعة كبيرة (حبة)",
-        unitLabelEn: "1 Large Cookie"
-      };
-    }
-
-    if (en.includes("cinnamon")) {
-      return {
-        price: priceCol7 || priceCol6,
-        unitShortAr: "نصف دزينة",
-        unitShortEn: "Half Dozen",
-        unitLabelAr: "نصف دزينة (6 قطع مع الصوص)",
-        unitLabelEn: "Half Dozen (6 pcs + Sauce)"
-      };
-    }
-
-    if (en.includes("maamoul")) {
-      return {
-        price: priceCol6 || priceCol7,
-        unitShortAr: "لكل كيلو",
-        unitShortEn: "per Kg",
-        unitLabelAr: "1 كيلو (~33-40 حبة)",
-        unitLabelEn: "1 Kg (~33-40 pcs)"
-      };
-    }
-
-    if (
-      en.includes("cake") ||
-      en.includes("tart") ||
-      en.includes("bread") ||
-      rawOrderCol.includes("قالب")
-    ) {
-      return {
-        price: priceCol6 || priceCol7,
-        unitShortAr: "لكل قالب",
-        unitShortEn: "per Mold (قالب)",
-        unitLabelAr: "قالب كامل",
-        unitLabelEn: "1 Whole Mold (قالب)"
-      };
-    }
-
-    return {
-      price: priceCol6 || priceCol7,
-      unitShortAr: "لكل دزينة",
-      unitShortEn: "per Dozen",
-      unitLabelAr: "دزينة (12 قطعة)",
-      unitLabelEn: "1 Dozen (12 pcs)"
-    };
-  }
-
-  async function loadExcelMenu() {
-    try {
-      const response = await fetch(encodeURI(WORKER_URL), { cache: "no-store" });
-      if (!response.ok) throw new Error("Network error");
-      const arrayBuffer = await response.arrayBuffer();
-
-      const workbook = XLSX.read(arrayBuffer, { type: "array" });
-      const sheetName = workbook.SheetNames.includes("ملخص المنتجات والأسعار")
-        ? "ملخص المنتجات والأسعار"
-        : workbook.SheetNames[0];
-      const sheet = workbook.Sheets[sheetName];
-      if (!sheet) throw new Error("Sheet not found");
-
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-
-      items = [];
-      for (const r of rows) {
-        if (!r || !r.length) continue;
-        const id = parseInt(r[0], 10);
-        if (Number.isNaN(id)) continue;
-
-        const ar = fixDozen(r[1] || "");
-        const en = String(r[2] || "").trim();
-        if (!ar && !en) continue;
-
-        const note = fixDozen(r[8] || "");
-        const isUnconfirmed = note.includes("ما زال لم يتم تأكيد السعر");
-        const pricing = resolveCleanUnitAndPrice(r);
-
-        items.push({
-          id,
-          ar,
-          en,
-          price: pricing.price,
-          unitShortAr: pricing.unitShortAr,
-          unitShortEn: pricing.unitShortEn,
-          unitLabelAr: pricing.unitLabelAr,
-          unitLabelEn: pricing.unitLabelEn,
-          note,
-          isUnconfirmed,
-          cat: detectCategory(en)
-        });
-      }
-
-      if (!items.length) {
-        document.getElementById("statusMsg").innerText =
-          "لم يتم العثور على أصناف في ورقة العمل. تأكد من أعمدة ملف Excel.";
-        return;
-      }
-
-      renderTabs();
-      render();
-    } catch (err) {
-      document.getElementById("statusMsg").innerText =
-        "تعذر قراءة ملف Excel. تأكد من وجود الملف في نفس المجلد وتشغيل الصفحة عبر خادم ويب أو GitHub Pages.";
-    }
-  }
-
-  function renderTabs() {
-    document.getElementById("categoryTabs").innerHTML = categories.map(c => `
-      <button class="tab ${activeCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">
-        ${lang === 'ar' ? c.ar : c.en}
-      </button>
-    `).join("");
-  }
-
-  function setCat(id) {
-    activeCat = id;
-    renderTabs();
-    render();
-  }
-
-  function toggleLang() {
-    lang = lang === "ar" ? "en" : "ar";
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.getElementById("langBtn").innerText = lang === "ar" ? "English" : "عربي";
-    document.getElementById("subText").innerText = lang === "ar"
-      ? "تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً"
-      : "Freshly baked to order • Live updated prices";
-    document.getElementById("searchInput").placeholder = lang === "ar"
-      ? "ابحث عن صنف... (مثال: سينامون، كيك، كوكيز، إكلير)"
-      : "Search items... (e.g., Cinnamon, Cake, Cookies, Eclairs)";
-    document.getElementById("waBtn").innerText = lang === "ar"
-      ? "اطلب عبر واتساب 💬"
-      : "Order via WhatsApp 💬";
-
-    renderTabs();
-    render();
-    updateCartUI();
-  }
-
-  function updateQty(id, delta) {
-    const item = items.find(x => x.id == id);
-    if (!item || item.isUnconfirmed) return;
-    cart[id] = (cart[id] || 0) + delta;
-    if (cart[id] <= 0) delete cart[id];
-    render();
-    updateCartUI();
-  }
-
-  function updateCartUI() {
-    const bar = document.getElementById("cartBar");
-    let count = 0, total = 0;
-    for (const [id, qty] of Object.entries(cart)) {
-      const item = items.find(x => x.id == id);
-      if (item) {
-        count += qty;
-        total += item.price * qty;
-      }
-    }
-    if (count === 0) {
-      bar.style.display = "none";
-      return;
-    }
-    bar.style.display = "flex";
-    document.getElementById("cartCount").innerText = lang === "ar"
-      ? `${count} طلبات مختارة`
-      : `${count} item(s) selected`;
-    document.getElementById("cartTotal").innerText = `$${total.toFixed(2)}`;
-  }
-
-  function render() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const grid = document.getElementById("menuGrid");
-    const filtered = items.filter(it => {
-      const matchCat = activeCat === "all" || it.cat === activeCat;
-      const matchSearch = !q || it.ar.toLowerCase().includes(q) || it.en.toLowerCase().includes(q);
-      return matchCat && matchSearch;
-    });
-
-    if (!filtered.length) {
-      grid.innerHTML = `<div class="status">${lang === 'ar' ? 'لا توجد أصناف مطابقة' : 'No matching items'}</div>`;
-      return;
-    }
-
-    grid.innerHTML = filtered.map(it => {
-      const qty = cart[it.id] || 0;
-      const isSeasonal = it.note.toLowerCase().includes("seasonal");
-      const unitBadge = lang === 'ar' ? it.unitLabelAr : it.unitLabelEn;
-      const unitShort = lang === 'ar' ? it.unitShortAr : it.unitShortEn;
-
-      return `
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <div>
-                <div class="title-ar">${lang === 'ar' ? it.ar : it.en}</div>
-                <div class="title-en">${lang === 'ar' ? it.en : it.ar}</div>
-              </div>
-              <div class="price-box">
-                ${it.isUnconfirmed
-                  ? `<a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lang === 'ar'
-                      ? `مرحباً أطايب ✨، أود الاستفسار عن سعر وتفاصيل: *${it.ar}*`
-                      : `Hello Atayeb ✨, I would like to inquire about the price & details for: *${it.en}*`)}" target="_blank" rel="noopener noreferrer" class="price-badge contact">${lang === 'ar' ? 'تواصل للسعر' : 'Ask Price'}</a>`
-                  : `<div class="price-badge">$${it.price}</div><span class="price-unit-sub">${unitShort}</span>`
-                }
-              </div>
-            </div>
-            <div>
-              <span class="unit-pill">📦 ${unitBadge}</span>
-              ${isSeasonal ? `<span class="tag">${lang === 'ar' ? 'فواكه موسمية' : 'Seasonal Fruit'}</span>` : ''}
-            </div>
-          </div>
-
-          <div class="card-footer">
-            <span class="unit-note">${it.isUnconfirmed
-              ? (lang === 'ar' ? 'يُحدد السعر حسب الكمية' : 'Custom quote upon request')
-              : (lang === 'ar' ? 'أضف الكمية المطلوبة' : 'Select quantity')}</span>
-            ${it.isUnconfirmed ? '' : `
-              <div class="qty-controls">
-                ${qty > 0 ? `<button class="qty-btn" onclick="updateQty(${it.id}, -1)">-</button><span class="qty-val">${qty}</span>` : ''}
-                <button class="qty-btn add" onclick="updateQty(${it.id}, 1)">+</button>
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function sendWhatsApp() {
-    let total = 0;
-    let totalUnits = 0;
-    const itemLines = [];
-
-    for (const [id, qty] of Object.entries(cart)) {
-      const it = items.find(x => x.id == id);
-      if (!it) continue;
-      const sub = it.price * qty;
-      total += sub;
-      totalUnits += qty;
-
-      if (lang === "ar") {
-        itemLines.push(`🔸 *${qty} × ${it.ar}* (${it.en})\n     └ الوحدة: ${it.unitLabelAr} — *$${sub.toFixed(2)}*`);
-      } else {
-        itemLines.push(`🔸 *${qty} × ${it.en}* (${it.ar})\n     └ Unit: ${it.unitLabelEn} — *$${sub.toFixed(2)}*`);
-      }
-    }
-
-    if (!totalUnits) return;
-
-    const divider = "━━━━━━━━━━━━━━━━━━━━";
-    const msg = lang === "ar"
-      ? [
-          "✨ *طلب جديد — Atayeb by Samar (أطايب)* ✨",
-          "مرحباً سمر، أرغب بتأكيد الطلب التالي:",
-          divider,
-          ...itemLines,
-          divider,
-          `🛍️ *عدد الطلبات:* ${totalUnits}`,
-          `💰 *المجموع الإجمالي:* *$${total.toFixed(2)}*`,
-          "",
-          "📍 *موعد التسليم / العنوان:* (يرجى التحديد)",
-          "شكراً لكم! 🤍🧁"
-        ].join("\n")
-      : [
-          "✨ *New Order — Atayeb by Samar* ✨",
-          "Hello Samar! I would like to place the following order:",
-          divider,
-          ...itemLines,
-          divider,
-          `🛍️ *Total Items:* ${totalUnits}`,
-          `💰 *Estimated Total:* *$${total.toFixed(2)}*`,
-          "",
-          "📍 *Preferred Date / Location:* (Please specify)",
-          "Thank you! 🤍🧁"
-        ].join("\n");
-
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-  }
-
-  loadExcelMenu();
-</script>
-</body>
-</html>
