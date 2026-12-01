@@ -1,372 +1,3 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atayeb by Samar — أطايب | Menu</title>
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <script src="https://sheetjs.com"></script>
-  <style>
-    :root {
-      --bg: #FFF5F8;
-      --card: #FFFFFF;
-      --primary: #4A2C18;
-      --pink-main: #F4A6B8;
-      --pink-light: #FCE4EC;
-      --pink-soft: #FFF0F5;
-      --pink-border: #F3C6D3;
-      --accent: #C96B84;
-      --text: #3B2214;
-      --muted: #85636B;
-      --whatsapp: #25D366;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--bg);
-      background-image: radial-gradient(#F8D7E3 1px, transparent 1px);
-      background-size: 22px 22px;
-      color: var(--text);
-      padding-bottom: 110px;
-    }
-    header {
-      background: linear-gradient(180deg, #FCE1EA 0%, #FFF7FA 100%);
-      color: var(--primary);
-      text-align: center;
-      padding: 28px 16px 24px;
-      border-bottom: 3px solid var(--pink-main);
-      position: relative;
-      box-shadow: 0 6px 24px rgba(201, 107, 132, 0.14);
-    }
-    .lang-btn {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: #FFFFFF;
-      color: var(--primary);
-      border: 1.5px solid var(--pink-main);
-      padding: 5px 15px;
-      border-radius: 20px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .title-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .brand-logo {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 6px 18px rgba(74, 44, 24, 0.16);
-      background: #FFF;
-    }
-    .brand-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--pink-border);
-      padding: 3px 14px;
-      border-radius: 20px;
-      background: #FFFFFF;
-      font-weight: 700;
-    }
-    .brand-en {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.1rem;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.15;
-    }
-    .brand-ar {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 6px;
-      font-weight: 600;
-    }
-    .vibe-strip {
-      max-width: 940px;
-      margin: 14px auto 4px;
-      padding: 4px 14px 10px;
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .vibe-strip::-webkit-scrollbar { display: none; }
-    .vibe-strip:empty { display: none; }
-    .vibe-photo-card {
-      flex: 0 0 155px;
-      height: 155px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2.5px solid #FFFFFF;
-      box-shadow: 0 6px 16px rgba(201, 107, 132, 0.16);
-      background: var(--pink-light);
-    }
-    .vibe-photo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .controls {
-      max-width: 940px;
-      margin: 12px auto 8px;
-      padding: 0 14px;
-    }
-    .search-box {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1.5px solid var(--pink-border);
-      background: var(--card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--accent); }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      white-space: nowrap;
-      padding: 7px 16px;
-      border-radius: 20px;
-      border: 1.5px solid var(--pink-border);
-      background: var(--card);
-      color: var(--primary);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--primary);
-      color: #FFF;
-      border-color: var(--primary);
-    }
-    .grid {
-      max-width: 940px;
-      margin: 10px auto;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 15px;
-    }
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--pink-border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 6px 18px rgba(201, 107, 132, 0.08);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .title-ar {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.3;
-    }
-    .title-en {
-      font-size: 0.83rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .price-box {
-      text-align: end;
-      flex-shrink: 0;
-    }
-    .price-badge {
-      background: var(--pink-light);
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 1.05rem;
-      padding: 4px 12px;
-      border-radius: 11px;
-      display: inline-block;
-      border: 1px solid var(--pink-main);
-    }
-    .price-unit-sub {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 3px;
-    }
-    .notes-area {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .min-order-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--pink-soft);
-      border: 1px dashed var(--pink-main);
-      color: var(--primary);
-      font-size: 0.77rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 9px;
-      line-height: 1.35;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.73rem;
-      background: #FFF6E5;
-      border: 1px solid #F3D9A4;
-      color: #7A5214;
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-    .card-footer {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--pink-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .unit-note {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .qty-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1.5px solid var(--primary);
-      background: var(--card);
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
-    .qty-btn.add {
-      background: var(--primary);
-      color: #FFF;
-    }
-    .qty-val {
-      font-weight: 800;
-      min-width: 20px;
-      text-align: center;
-      font-size: 0.95rem;
-    }
-    .cart-bar {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 620px;
-      background: var(--primary);
-      color: #FFF;
-      padding: 13px 18px;
-      border-radius: 18px;
-      border: 2px solid var(--pink-main);
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 10px 28px rgba(74, 44, 24, 0.28);
-      z-index: 100;
-    }
-    .wa-btn {
-      background: var(--whatsapp);
-      color: #07260E;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .status {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
-  <div class="title-wrap">
-    <img src="logo.png" alt="Atayeb by Samar Logo" class="brand-logo" onerror="this.style.display='none'" />
-    <div class="brand-badge">Homemade Patisserie &amp; Bakery</div>
-    <div class="brand-en">Atayeb by Samar</div>
-    <div class="brand-ar">أطايب — حلويات ومخبوزات منزلية</div>
-  </div>
-  <div class="subtitle" id="subText">تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً</div>
-</header>
-
-<div class="vibe-strip" id="vibeStrip"></div>
-
-<div class="controls">
-  <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن صنف (معمول، كيك، سينامون، تارت...)" oninput="renderMenu()" />
-  <div class="tabs" id="categoryTabs"></div>
-</div>
-
-<div class="grid" id="menuGrid">
-  <div class="status" id="statusText">جاري تحميل القائمة والأسعار المحدّثة من ملف Excel...</div>
-</div>
-
-<div class="cart-bar" id="cartBar">
-  <div>
-    <div id="cartCount" style="font-size:0.82rem; color:#F8C8D8; font-weight:700;">0 أصناف</div>
-    <div id="cartTotal" style="font-size:1.15rem; font-weight:800;">$0.00</div>
-  </div>
-  <button class="wa-btn" onclick="sendWhatsApp()" id="waBtn">اطلب عبر واتساب 💬</button>
-</div>
-
 <script>
   const EXCEL_FILE = "atayeb by samar master pricing.xlsx";
   const WHATSAPP_NUMBER = "96171221324";
@@ -374,3 +5,284 @@
 
   let lang = "ar";
   let products = [];
+  let cart = {};
+  let activeCat = "all";
+
+  const i18n = {
+    ar: {
+      langBtn: "English",
+      sub: "تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً",
+      search: "ابحث عن صنف (معمول، كيك، سينامون، تارت...)",
+      all: "الكل",
+      minOrderPrefix: "الحد الأدنى للطلب:",
+      perMinOrder: "للحد الأدنى",
+      items: "أصناف",
+      waBtn: "اطلب عبر واتساب 💬",
+      empty: "لا توجد أصناف مطابقة للبحث.",
+      err: "تعذّر تحميل ملف الأسعار. تأكد من وجود ملف Excel في نفس المجلد."
+    },
+    en: {
+      langBtn: "عربي",
+      sub: "Freshly baked to order • Live updated prices",
+      search: "Search items (Maamoul, Cake, Cinnamon, Tart...)",
+      all: "All",
+      minOrderPrefix: "Min Order:",
+      perMinOrder: "per min order",
+      items: "items",
+      waBtn: "Order via WhatsApp 💬",
+      empty: "No matching items found.",
+      err: "Could not load Excel pricing file. Make sure the .xlsx file is in the repository."
+    }
+  };
+
+  function initVibeGallery() {
+    const strip = document.getElementById("vibeStrip");
+    if (!strip) return;
+    const shuffled = [...PHOTO_BASES].sort(() => Math.random() - 0.5);
+    const extensions = [".webp", ".jpg", ".jpeg", ".png"];
+
+    shuffled.forEach(base => {
+      const card = document.createElement("div");
+      card.className = "vibe-photo-card";
+      card.style.display = "none";
+
+      const img = document.createElement("img");
+      img.alt = "Atayeb by Samar";
+      img.loading = "lazy";
+
+      let extIndex = 0;
+      img.src = base + extensions.at(extIndex);
+
+      img.onload = () => {
+        card.style.display = "block";
+      };
+
+      img.onerror = () => {
+        extIndex++;
+        if (extIndex < extensions.length) {
+          img.src = base + extensions.at(extIndex);
+        } else {
+          card.remove();
+        }
+      };
+
+      card.appendChild(img);
+      strip.appendChild(card);
+    });
+  }
+
+  function detectCategory(arName, enName) {
+    const text = (arName + " " + enName).toLowerCase();
+    if (text.includes("معمول") || text.includes("كعك") || text.includes("maamoul") || text.includes("kaak")) {
+      return { id: "traditional", ar: "حلويات تقليدية", en: "Traditional Sweets" };
+    }
+    if (text.includes("كيك") || text.includes("تشيز") || text.includes("تارت") || text.includes("بانانا") || text.includes("cake") || text.includes("tart")) {
+      return { id: "cakes", ar: "كيك وتارت", en: "Cakes & Tarts" };
+    }
+    if (text.includes("كوكيز") || text.includes("براونيز") || text.includes("كب كيك") || text.includes("cookie") || text.includes("brownie") || text.includes("cupcake")) {
+      return { id: "cookies", ar: "كوكيز وبراونيز", en: "Cookies & Brownies" };
+    }
+    return { id: "pastries", ar: "بريوش ومعجنات", en: "Brioche & Rolls" };
+  }
+
+  function cleanCustomerNote(rawNote) {
+    if (!rawNote) return "";
+    const note = String(rawNote).trim();
+    if (note.includes("لم يتم تأكيد السعر")) return "";
+    return note;
+  }
+
+  function cleanMinOrderText(rawMin) {
+    if (!rawMin) return "";
+    return String(rawMin)
+      .replace(/\(غير محدد\s*—\s*افتراضي\s*\d+\)/g, "")
+      .replace(/\(افتراضي\s*\d+\)/g, "")
+      .trim();
+  }
+
+  async function loadExcelMenu() {
+    try {
+      const response = await fetch(encodeURI(EXCEL_FILE) + "?v=" + Date.now());
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const buffer = await response.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: "array" });
+
+      let targetRows = [];
+      for (const sheetName of workbook.SheetNames) {
+        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { header: 1, defval: "" });
+        const hasSummaryHeader = rows.some(r => r.some(cell => String(cell).includes("Product Name (English)")));
+        if (hasSummaryHeader) {
+          targetRows = rows;
+          break;
+        }
+      }
+
+      if (!targetRows.length) throw new Error("Summary table not found");
+
+      const headerIdx = targetRows.findIndex(r => r.some(c => String(c).includes("Product Name (English)")));
+      const headers = targetRows.at(headerIdx).map(h => String(h).trim());
+
+      const idxAr = headers.findIndex(h => h.includes("اسم المنتج"));
+      const idxEn = headers.findIndex(h => h.includes("Product Name"));
+      const idxYield = headers.findIndex(h => h.includes("إنتاج الوصفة"));
+      const idxMinOrder = headers.findIndex(h => h.includes("الحد الأدنى للطلب (Min Order"));
+      const idxBasePrice = headers.findIndex(h => h.includes("سعر الدزينة"));
+      const idxMinPrice = headers.findIndex(h => h.includes("السعر النهائي للحد الأدنى"));
+      const idxNote = headers.findIndex(h => h.includes("ملاحظات"));
+
+      const parsed = [];
+      for (let i = headerIdx + 1; i < targetRows.length; i++) {
+        const row = targetRows.at(i);
+        const firstCell = row.at(0);
+        const num = Number(firstCell);
+        const nameAr = String(row.at(idxAr) || "").trim();
+        const nameEn = String(row.at(idxEn) || "").trim();
+
+        if (!num || (!nameAr && !nameEn)) continue;
+
+        const minOrderLabel = cleanMinOrderText(row.at(idxMinOrder));
+        const minOrderPrice = parseFloat(row.at(idxMinPrice)) || parseFloat(row.at(idxBasePrice)) || 0;
+        const recipeYield = String(row.at(idxYield) || "").trim();
+        const note = cleanCustomerNote(row.at(idxNote));
+        const cat = detectCategory(nameAr, nameEn);
+
+        parsed.push({
+          id: "item_" + num,
+          nameAr,
+          nameEn,
+          minOrderLabel,
+          minOrderPrice,
+          recipeYield,
+          note,
+          cat
+        });
+      }
+
+      products = parsed;
+      buildCategoryTabs();
+      renderMenu();
+    } catch (err) {
+      console.error(err);
+      document.getElementById("menuGrid").innerHTML = `<div class="status">${i18n[lang].err}</div>`;
+    }
+  }
+
+  function buildCategoryTabs() {
+    const tabsEl = document.getElementById("categoryTabs");
+    const cats = [{ id: "all", ar: i18n.ar.all, en: i18n.en.all }];
+    products.forEach(p => {
+      if (!cats.some(c => c.id === p.cat.id)) cats.push(p.cat);
+    });
+
+    tabsEl.innerHTML = cats.map(c => `
+      <button class="tab ${activeCat === c.id ? "active" : ""}" onclick="setCategory('${c.id}')">
+        ${lang === "ar" ? c.ar : c.en}
+      </button>
+    `).join("");
+  }
+
+  function setCategory(catId) {
+    activeCat = catId;
+    buildCategoryTabs();
+    renderMenu();
+  }
+
+  function toggleLang() {
+    lang = lang === "ar" ? "en" : "ar";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.getElementById("langBtn").textContent = i18n[lang].langBtn;
+    document.getElementById("subText").textContent = i18n[lang].sub;
+    document.getElementById("searchInput").placeholder = i18n[lang].search;
+    document.getElementById("waBtn").textContent = i18n[lang].waBtn;
+    buildCategoryTabs();
+    renderMenu();
+    updateCartBar();
+  }
+
+  function renderMenu() {
+    const grid = document.getElementById("menuGrid");
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+    const filtered = products.filter(p => {
+      const matchCat = activeCat === "all" || p.cat.id === activeCat;
+      const matchQuery = !query || p.nameAr.toLowerCase().includes(query) || p.nameEn.toLowerCase().includes(query);
+      return matchCat && matchQuery;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="status">${i18n[lang].empty}</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const qty = cart[p.id] || 0;
+      const primaryTitle = lang === "ar" ? p.nameAr : p.nameEn;
+      const secondaryTitle = lang === "ar" ? p.nameEn : p.nameAr;
+
+      return `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div>
+                <div class="title-ar">${primaryTitle}</div>
+                <div class="title-en">${secondaryTitle}</div>
+              </div>
+              <div class="price-box">
+                <span class="price-badge">$${p.minOrderPrice.toFixed(2)}</span>
+                <span class="price-unit-sub">${i18n[lang].perMinOrder}</span>
+              </div>
+            </div>
+
+            <div class="notes-area">
+              ${p.minOrderLabel ? `
+                <div class="min-order-badge">
+                  <span>📌</span>
+                  <span><strong>${i18n[lang].minOrderPrefix}</strong> ${p.minOrderLabel}</span>
+                </div>
+              ` : ""}
+              ${p.note ? `<span class="tag">✨ ${p.note}</span>` : ""}
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span class="unit-note">${p.recipeYield}</span>
+            <div class="qty-controls">
+              ${qty > 0 ? `
+                <button class="qty-btn" onclick="updateQty('${p.id}', -1)">−</button>
+                <span class="qty-val">${qty}</span>
+              ` : ""}
+              <button class="qty-btn add" onclick="updateQty('${p.id}', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function updateQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    renderMenu();
+    updateCartBar();
+  }
+
+  function updateCartBar() {
+    const bar = document.getElementById("cartBar");
+    let totalCount = 0;
+    let totalPrice = 0;
+
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = products.find(p => p.id === id);
+      if (item) {
+        totalCount += qty;
+        totalPrice += item.minOrderPrice * qty;
+      }
+    }
+
+    if (totalCount === 0) {
+      bar.style.display = "none";
+      return;
+    }
+
