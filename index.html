@@ -422,6 +422,7 @@
       padding: 40px 16px;
       color: var(--muted);
     }
+
     /* Bottom Footer & Delivery Note */
     footer.site-footer {
       max-width: 920px;
@@ -488,11 +489,10 @@
 </div>
 
 <div class="grid" id="menuGrid">
-  <div class="status" id="statusMsg">Please Wait...</div>
+  <div class="status" id="statusMsg">جاري تحميل القائمة والأسعار المحدّثة من ملف Excel...</div>
 </div>
 
-<div class="cart-bar" id="cartBar">
-  <footer class="site-footer">
+<footer class="site-footer">
   <div>
     <span class="delivery-note" id="deliveryNote">🚚 ملاحظة: الأسعار المذكورة لا تشمل كلفة التوصيل</span>
   </div>
@@ -500,6 +500,8 @@
     📸 تابعونا على إنستغرام • @atayeb.by.samar
   </a>
 </footer>
+
+<div class="cart-bar" id="cartBar">
   <div class="cart-warning" id="cartWarning"></div>
   <div class="cart-main-row">
     <div>
@@ -731,7 +733,7 @@
 
       if (!items.length) {
         document.getElementById("statusMsg").innerText =
-          "please wait or reload ...";
+          "لم يتم العثور على أصناف في ورقة العمل. تأكد من أعمدة ملف Excel.";
         return;
       }
 
@@ -739,7 +741,7 @@
       render();
     } catch (err) {
       document.getElementById("statusMsg").innerText =
-        "ERROR ,please reload.";
+        "تعذر قراءة ملف Excel. تأكد من وجود الملف في نفس المجلد وتشغيل الصفحة عبر خادم ويب أو GitHub Pages.";
     }
   }
 
@@ -762,7 +764,7 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.getElementById("langBtn").innerText = lang === "ar" ? "English" : "عربي";
     document.getElementById("subText").innerText = lang === "ar"
-      ? "تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً"
+      ? "تُحضّر طازجة عند الطلب • وصفات بيتية أصلية بلمسة سمر الخاصة"
       : "Freshly baked to order • Authentic homemade recipes with Samar's special touch";
     document.getElementById("searchInput").placeholder = lang === "ar"
       ? "ابحث عن صنف... (مثال: سينامون، كيك، كوكيز، إكلير)"
