@@ -422,6 +422,46 @@
       padding: 40px 16px;
       color: var(--muted);
     }
+    /* Bottom Footer & Delivery Note */
+    footer.site-footer {
+      max-width: 920px;
+      margin: 26px auto 12px;
+      padding: 18px 16px;
+      text-align: center;
+      border-top: 1.5px dashed var(--border);
+      color: var(--muted);
+    }
+    .delivery-note {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-blush);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--card);
+      color: var(--pink-deep);
+      border: 1.5px solid var(--pink-primary);
+      padding: 8px 18px;
+      border-radius: 22px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 10px rgba(212, 114, 140, 0.12);
+      transition: all 0.2s ease;
+    }
+    .insta-link:hover {
+      background: var(--cocoa);
+      color: #FFF;
+      border-color: var(--cocoa);
+    }
   </style>
 </head>
 <body>
@@ -452,6 +492,14 @@
 </div>
 
 <div class="cart-bar" id="cartBar">
+  <footer class="site-footer">
+  <div>
+    <span class="delivery-note" id="deliveryNote">🚚 ملاحظة: الأسعار المذكورة لا تشمل كلفة التوصيل</span>
+  </div>
+  <a href="https://www.instagram.com/atayeb.by.samar/" target="_blank" rel="noopener noreferrer" class="insta-link" id="instaLink">
+    📸 تابعونا على إنستغرام • @atayeb.by.samar
+  </a>
+</footer>
   <div class="cart-warning" id="cartWarning"></div>
   <div class="cart-main-row">
     <div>
@@ -715,13 +763,19 @@
     document.getElementById("langBtn").innerText = lang === "ar" ? "English" : "عربي";
     document.getElementById("subText").innerText = lang === "ar"
       ? "تُحضّر طازجة عند الطلب • الأسعار محدّثة تلقائياً"
-      : "Freshly baked to order • Live updated prices";
+      : "Freshly baked to order • Authentic homemade recipes with Samar's special touch";
     document.getElementById("searchInput").placeholder = lang === "ar"
       ? "ابحث عن صنف... (مثال: سينامون، كيك، كوكيز، إكلير)"
       : "Search items... (e.g., Cinnamon, Cake, Cookies, Eclairs)";
     document.getElementById("waBtn").innerText = lang === "ar"
       ? "اطلب عبر واتساب 💬"
       : "Order via WhatsApp 💬";
+    document.getElementById("deliveryNote").innerText = lang === "ar"
+      ? "🚚 ملاحظة: الأسعار المذكورة لا تشمل كلفة التوصيل"
+      : "🚚 Note: Listed prices exclude delivery fees";
+    document.getElementById("instaLink").innerText = lang === "ar"
+      ? "📸 تابعونا على إنستغرام • @atayeb.by.samar"
+      : "📸 Follow us on Instagram • @atayeb.by.samar";
 
     renderTabs();
     render();
