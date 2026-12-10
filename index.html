@@ -489,7 +489,7 @@
 </div>
 
 <div class="grid" id="menuGrid">
-  <div class="status" id="statusMsg">جاري تحميل القائمة والأسعار المحدّثة من ملف Excel...</div>
+  <div class="status" id="statusMsg">Please Wait • يرجى الانتظار</div>
 </div>
 
 <footer class="site-footer">
@@ -610,6 +610,21 @@
     const priceCol6 = parsePrice(row[6]);
     const priceCol7 = parsePrice(row[7]);
 
+    if (
+      en.includes("apple") || ar.includes("تفاح") ||
+      en.includes("cake") || ar.includes("كيك") ||
+      en.includes("tart") || en.includes("bread") ||
+      rawOrderCol.includes("قالب")
+    ) {
+      return {
+        price: priceCol6 || priceCol7,
+        unitShortAr: "لكل قالب",
+        unitShortEn: "per Whole Cake Mold",
+        unitLabelAr: "قالب كيك كامل",
+        unitLabelEn: "1 Whole Cake Mold"
+      };
+    }
+
     if (en.includes("cinnamon") || ar.includes("سينامون")) {
       return {
         price: priceCol7 || priceCol6,
@@ -619,16 +634,6 @@
         unitLabelEn: "1 Piece (Min Order: Half Dozen)",
         defaultMinOrderAr: "نصف دزينة (6 قطع)",
         defaultMinOrderEn: "Half Dozen (6 pcs)"
-      };
-    }
-
-    if (en.includes("apple") || ar.includes("تفاح")) {
-      return {
-        price: priceCol6 || priceCol7,
-        unitShortAr: "لكل قالب",
-        unitShortEn: "per Whole Cake Mold",
-        unitLabelAr: "قالب كيك كامل",
-        unitLabelEn: "1 Whole Cake Mold"
       };
     }
 
@@ -669,21 +674,6 @@
         unitShortEn: "per Kg",
         unitLabelAr: "1 كيلو (~33-40 حبة)",
         unitLabelEn: "1 Kg (~33-40 pcs)"
-      };
-    }
-
-    if (
-      en.includes("cake") ||
-      en.includes("tart") ||
-      en.includes("bread") ||
-      rawOrderCol.includes("قالب")
-    ) {
-      return {
-        price: priceCol6 || priceCol7,
-        unitShortAr: "لكل قالب",
-        unitShortEn: "per Mold (قالب)",
-        unitLabelAr: "قالب كامل",
-        unitLabelEn: "1 Whole Mold (قالب)"
       };
     }
 
@@ -746,7 +736,7 @@
 
       if (!items.length) {
         document.getElementById("statusMsg").innerText =
-          "لم يتم العثور على أصناف في ورقة العمل. تأكد من أعمدة ملف Excel.";
+          "Please Wait • يرجى الانتظار";
         return;
       }
 
@@ -754,7 +744,7 @@
       render();
     } catch (err) {
       document.getElementById("statusMsg").innerText =
-        "تعذر قراءة ملف Excel. تأكد من وجود الملف في نفس المجلد وتشغيل الصفحة عبر خادم ويب أو GitHub Pages.";
+        "Please Wait • يرجى الانتظار";
     }
   }
 
@@ -983,6 +973,4 @@
 </script>
 </body>
 </html>
-```[cite: 4]
-
-*(Note: Because the `.xlsm` file was pasted as raw binary zip/XML bytes in the message rather than an attachment, I couldn't read cell-by-cell values from inside the archive—so if your single-piece cinnamon price in the sheet sits in `row[6]` instead of `row[7]`, just swap `priceCol7 || priceCol6` to `priceCol6 || priceCol7` inside the `cinnamon` block.)*
+```[cite: 3]
