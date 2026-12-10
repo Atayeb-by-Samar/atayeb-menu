@@ -603,11 +603,34 @@
   }
 
   function resolveCleanUnitAndPrice(row) {
+    const ar = fixDozen(row[1] || "");
     const en = String(row[2] || "").toLowerCase();
     const yieldCol = fixDozen(row[3] || "");
     const rawOrderCol = fixDozen(row[4] || "");
     const priceCol6 = parsePrice(row[6]);
     const priceCol7 = parsePrice(row[7]);
+
+    if (en.includes("cinnamon") || ar.includes("سينامون")) {
+      return {
+        price: priceCol7 || priceCol6,
+        unitShortAr: "للقطعة",
+        unitShortEn: "per Piece",
+        unitLabelAr: "قطعة واحدة (الحد الأدنى: نصف دزينة)",
+        unitLabelEn: "1 Piece (Min Order: Half Dozen)",
+        defaultMinOrderAr: "نصف دزينة (6 قطع)",
+        defaultMinOrderEn: "Half Dozen (6 pcs)"
+      };
+    }
+
+    if (en.includes("apple") || ar.includes("تفاح")) {
+      return {
+        price: priceCol6 || priceCol7,
+        unitShortAr: "لكل قالب",
+        unitShortEn: "per Whole Cake Mold",
+        unitLabelAr: "قالب كيك كامل",
+        unitLabelEn: "1 Whole Cake Mold"
+      };
+    }
 
     if (en.includes("eclair")) {
       return {
@@ -636,16 +659,6 @@
         unitShortEn: "per Piece",
         unitLabelAr: "قطعة كبيرة (حبة)",
         unitLabelEn: "1 Large Cookie"
-      };
-    }
-
-    if (en.includes("cinnamon")) {
-      return {
-        price: priceCol7 || priceCol6,
-        unitShortAr: "نصف دزينة",
-        unitShortEn: "Half Dozen",
-        unitLabelAr: "نصف دزينة (6 قطع مع الصوص)",
-        unitLabelEn: "Half Dozen (6 pcs + Sauce)"
       };
     }
 
@@ -708,10 +721,10 @@
         const en = String(r[2] || "").trim();
         if (!ar && !en) continue;
 
-        const minOrderText = cleanMinOrder(r[4] || "");
+        const pricing = resolveCleanUnitAndPrice(r);
+        const minOrderText = cleanMinOrder(r[4] || "") || (lang === "ar" ? (pricing.defaultMinOrderAr || "") : (pricing.defaultMinOrderEn || ""));
         const rawNote = fixDozen(r[8] || "");
         const isUnconfirmed = rawNote.includes("ما زال لم يتم تأكيد السعر");
-        const pricing = resolveCleanUnitAndPrice(r);
         const mixableRoll = isMixableRoll(ar, en);
 
         items.push({
@@ -970,3 +983,6 @@
 </script>
 </body>
 </html>
+```[cite: 4]
+
+*(Note: Because the `.xlsm` file was pasted as raw binary zip/XML bytes in the message rather than an attachment, I couldn't read cell-by-cell values from inside the archive—so if your single-piece cinnamon price in the sheet sits in `row[6]` instead of `row[7]`, just swap `priceCol7 || priceCol6` to `priceCol6 || priceCol7` inside the `cinnamon` block.)*
