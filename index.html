@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -91,7 +91,7 @@
     .lang-btn {
       position: absolute;
       top: 16px;
-      left: 16px;
+      right: 16px;
       background: #FFFFFF;
       color: var(--cocoa);
       border: 1.5px solid var(--pink-primary);
@@ -103,6 +103,10 @@
       cursor: pointer;
       transition: all 0.2s;
       box-shadow: 0 2px 8px rgba(212, 114, 140, 0.12);
+    }
+    html[dir="rtl"] .lang-btn {
+      right: auto;
+      left: 16px;
     }
     .lang-btn:hover {
       background: var(--cocoa);
@@ -468,14 +472,14 @@
 <body>
 
 <header>
-  <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
+  <button class="lang-btn" onclick="toggleLang()" id="langBtn">عربي</button>
   <div class="logo-wrap" id="logoWrap">
     <img src="logo.png" alt="Atayeb by Samar Logo" class="brand-logo" onerror="document.getElementById('logoWrap').style.display='none'" />
   </div>
   <div class="brand-badge">Homemade Patisserie &amp; Bakery</div>
   <div class="brand-en">Atayeb by Samar</div>
   <div class="brand-ar">أطايب — حلويات ومخبوزات منزلية</div>
-  <div class="subtitle" id="subText">تُحضّر طازجة عند الطلب • وصفات بيتية أصلية بلمسة سمر الخاصة</div>
+  <div class="subtitle" id="subText">Freshly baked to order • Authentic homemade recipes with Samar's special touch</div>
 </header>
 
 <!-- Randomized Lazy-Loading Vibe Photo Strip -->
@@ -484,7 +488,7 @@
 </div>
 
 <div class="controls">
-  <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن صنف... (مثال: سينامون، كيك، كوكيز، إكلير)" oninput="render()" />
+  <input type="text" class="search-box" id="searchInput" placeholder="Search items... (e.g., Cinnamon, Cake, Cookies, Eclairs)" oninput="render()" />
   <div class="tabs" id="categoryTabs"></div>
 </div>
 
@@ -494,10 +498,10 @@
 
 <footer class="site-footer">
   <div>
-    <span class="delivery-note" id="deliveryNote">🚚 ملاحظة: الأسعار المذكورة لا تشمل كلفة التوصيل</span>
+    <span class="delivery-note" id="deliveryNote">🚚 Note: Listed prices exclude delivery fees</span>
   </div>
   <a href="https://www.instagram.com/atayeb.by.samar/" target="_blank" rel="noopener noreferrer" class="insta-link" id="instaLink">
-    📸 تابعونا على إنستغرام • @atayeb.by.samar
+    📸 Follow us on Instagram • @atayeb.by.samar
   </a>
 </footer>
 
@@ -505,10 +509,10 @@
   <div class="cart-warning" id="cartWarning"></div>
   <div class="cart-main-row">
     <div>
-      <div style="font-size:0.8rem; color:#F8DCE3;" id="cartCount">0 أصناف</div>
+      <div style="font-size:0.8rem; color:#F8DCE3;" id="cartCount">0 item(s) selected</div>
       <div style="font-size:1.15rem; font-weight:800; color:#FFFFFF;" id="cartTotal">$0.00</div>
     </div>
-    <button class="wa-btn" onclick="sendWhatsApp()" id="waBtn">اطلب عبر واتساب 💬</button>
+    <button class="wa-btn" onclick="sendWhatsApp()" id="waBtn">Order via WhatsApp 💬</button>
   </div>
 </div>
 
@@ -526,7 +530,7 @@
   let items = [];
   let cart = {};
   let activeCat = "all";
-  let lang = "ar";
+  let lang = "en";
 
   const categories = [
     { id: "all", ar: "الكل", en: "All" },
@@ -623,6 +627,7 @@
 
     if (
       en.includes("apple") || ar.includes("تفاح") ||
+      en.includes("gingerbread") || ar.includes("زنجبيل") ||
       en.includes("cake") || ar.includes("كيك") ||
       en.includes("tart") || en.includes("bread") ||
       rawOrderCol.includes("قالب")
