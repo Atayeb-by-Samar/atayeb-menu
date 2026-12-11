@@ -615,7 +615,11 @@
     const priceCol7 = parsePrice(row[7]);
 
     const isCupcake = en.includes("cupcake") || en.includes("cup cake") || ar.includes("كب كيك");
-    if (isCupcake) {
+    const isGingerbreadCookie =
+      (en.includes("gingerbread") || ar.includes("زنجبيل")) &&
+      (en.includes("cookie") || ar.includes("كوكيز"));
+
+    if (isCupcake || isGingerbreadCookie) {
       return {
         price: priceCol6 || priceCol7,
         unitShortAr: "لكل دزينة",
